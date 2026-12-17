@@ -150,11 +150,11 @@ namespace Microsoft.SqlServer.Types.SqlHierarchy
             var cmp = CompareLongArrays(child1LastNode, child2LastNode);
             if (cmp >= 0)
             {
-                throw new HierarchyIdException( string.Format(CultureInfo.InvariantCulture, GetDescendantChild1MustLessThanChild2ExceptionMessage, child1, child2));
+                throw new HierarchyIdException(string.Format(CultureInfo.InvariantCulture, GetDescendantChild1MustLessThanChild2ExceptionMessage, child1, child2));
             }
             var newNode = GetBetween(child1LastNode, child2LastNode);
 
-            var nodesToJoin = GetNodes().Select(LongArrayToString).Concat(new[] {LongArrayToString(newNode)});
+            var nodesToJoin = GetNodes().Select(LongArrayToString).Concat(new[] { LongArrayToString(newNode) });
             return new HierarchyId(PathSeparator + string.Join(PathSeparator, nodesToJoin) + PathSeparator);
         }
 

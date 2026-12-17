@@ -11,7 +11,7 @@
             var bits = BitConverter.DoubleToInt64Bits(d);
             bool isFinite = (bits & 0x7FFFFFFFFFFFFFFF) < 0x7FF0000000000000;
             var emptyPoint = StreamExtensions.CreateBytes(0, (byte)0x01, (byte)0x04, 0, 0, 1, -1, -1, (byte)0x01);
-            var g = Microsoft.SqlServer.Types.SqlGeometry.Deserialize(new System.Data.SqlTypes.SqlBytes(emptyPoint));
+            var g = SqlGeometry.Deserialize(new SqlBytes(emptyPoint));
             Assert.IsFalse(g.IsNull);
             Assert.AreEqual("Point", g.STGeometryType().Value);
             Assert.AreEqual(0, g.STSrid.Value);
@@ -26,7 +26,7 @@
         public void TestPoint()
         {
             var point = StreamExtensions.CreateBytes(4326, (byte)0x01, (byte)0x0C, 5d, 10d);
-            var g = Microsoft.SqlServer.Types.SqlGeometry.Deserialize(new System.Data.SqlTypes.SqlBytes(point));
+            var g = SqlGeometry.Deserialize(new SqlBytes(point));
             Assert.IsFalse(g.IsNull);
             Assert.AreEqual("Point", g.STGeometryType().Value);
             Assert.AreEqual(4326, g.STSrid.Value);

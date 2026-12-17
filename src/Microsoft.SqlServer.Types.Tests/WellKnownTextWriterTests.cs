@@ -165,7 +165,7 @@ namespace Microsoft.SqlServer.Types.Tests
         private static void VerifyAsPolygon(SqlGeometry actual, params PositionData[][] expected)
         {
             Assert.AreEqual("Polygon", actual.STGeometryType().Value);
-            Assert.AreEqual(actual.STNumCurves(), expected == null ? System.Data.SqlTypes.SqlInt32.Null : expected.Length);
+            Assert.AreEqual(actual.STNumCurves(), expected == null ? SqlInt32.Null : expected.Length);
             for (int i = 0; i < actual.STNumCurves(); ++i)
             {
                 // expected[i] can be null
@@ -255,15 +255,15 @@ namespace Microsoft.SqlServer.Types.Tests
         {
             SqlGeography p;
             if (expectedReference.HasValue)
-                p = SqlGeography.STGeomFromText(new System.Data.SqlTypes.SqlChars(input), expectedReference.Value);
+                p = SqlGeography.STGeomFromText(new SqlChars(input), expectedReference.Value);
             else
-                p = SqlGeography.Parse(new System.Data.SqlTypes.SqlString(input));
+                p = SqlGeography.Parse(new SqlString(input));
             Assert.IsNotNull(p);
             VerifyAsLineString(p, expected);
 
-            if (expectedReference != null)
+            if (expectedReference.HasValue)
             {
-                Assert.AreEqual(p.STSrid, expectedReference);
+                Assert.AreEqual(p.STSrid, expectedReference.Value);
             }
         }
 
@@ -271,15 +271,15 @@ namespace Microsoft.SqlServer.Types.Tests
         {
             SqlGeography p;
             if (expectedReference.HasValue)
-                p = SqlGeography.STGeomFromText(new System.Data.SqlTypes.SqlChars(input), expectedReference.Value);
+                p = SqlGeography.STGeomFromText(new SqlChars(input), expectedReference.Value);
             else
-                p = SqlGeography.Parse(new System.Data.SqlTypes.SqlString(input));
+                p = SqlGeography.Parse(new SqlString(input));
             Assert.IsNotNull(p);
             VerifyAsPolygon(p, expected);
 
-            if (expectedReference != null)
+            if (expectedReference.HasValue)
             {
-                Assert.AreEqual(p.STSrid, expectedReference);
+                Assert.AreEqual(p.STSrid, expectedReference.Value);
             }
             else
             {
@@ -291,15 +291,15 @@ namespace Microsoft.SqlServer.Types.Tests
         {
             SqlGeometry p;
             if (expectedReference.HasValue)
-                p = SqlGeometry.STGeomFromText(new System.Data.SqlTypes.SqlChars(input), expectedReference.Value);
+                p = SqlGeometry.STGeomFromText(new SqlChars(input), expectedReference.Value);
             else
-                p = SqlGeometry.Parse(new System.Data.SqlTypes.SqlString(input));
+                p = SqlGeometry.Parse(new SqlString(input));
             Assert.IsNotNull(p);
             VerifyAsPolygon(p, expected);
 
-            if (expectedReference != null)
+            if (expectedReference.HasValue)
             {
-                Assert.AreEqual(p.STSrid, expectedReference);
+                Assert.AreEqual(p.STSrid, expectedReference.Value);
             }
             else
             {
